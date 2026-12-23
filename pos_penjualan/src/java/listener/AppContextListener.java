@@ -1,0 +1,4 @@
+package listener;
+import javax.servlet.*;import javax.servlet.annotation.WebListener;import java.util.*;import models.*;import repository.SaleRepository;
+@WebListener public class AppContextListener implements ServletContextListener {public void contextInitialized(ServletContextEvent e){ServletContext c=e.getServletContext();List<Product> products=new ArrayList<Product>();products.add(new Supplement("SUP-01","Whey Protein",450000,20,"Chocolate","1 scoop","1 kg"));products.add(new Supplement("SUP-02","Creatine",180000,15,"Unflavored","5 g","300 g"));products.add(new Merchandise("MER-01","GymFlow T-Shirt",120000,25,"L","Cotton","Black"));products.add(new Merchandise("MER-02","Shaker Bottle",75000,30,"700 ml","Plastic","Blue"));c.setAttribute("products",products);c.setAttribute("saleRepository",new SaleRepository());}
+ public void contextDestroyed(ServletContextEvent e){}}
